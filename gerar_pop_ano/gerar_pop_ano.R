@@ -32,8 +32,10 @@ local({
   base <- if (length(f)) dirname(normalizePath(f)) else getwd()
   pf <- file.path(base, "parametros.csv")
   if (length(a) < 2 && is.na(TOTAL) && file.exists(pf)) {        # vindo do Alteryx
-    p <- read.csv(pf, stringsAsFactors = FALSE); names(p) <- toupper(trimws(sub("^\ufeff", "", names(p))))
-    ANO <- as.integer(p$ANO[1]); TOTAL <- as.numeric(gsub("[^0-9.]", "", p$TOTAL[1])); if (!is.null(p$FONTE)) FONTE <- p$FONTE[1]
+    p <- read.csv(pf, stringsAsFactors = FALSE, check.names = FALSE, colClasses = "character")
+    names(p) <- toupper(gsub("[^A-Za-z_]", "", names(p)))        # tira BOM e espaços
+    ANO <- as.integer(p$ANO[1]); TOTAL <- suppressWarnings(as.numeric(gsub("[^0-9]", "", p$TOTAL[1]))); if (!is.null(p$FONTE)) FONTE <- p$FONTE[1]
+    if (is.na(TOTAL)) stop("TOTAL vazio na ferramenta 1 do Alteryx: preencha a população do ano.")
   }
   co <- file.path(base, "coeficientes")
   if (!dir.exists(co)) stop("Pasta coeficientes/ não encontrada em ", base, ". Defina o diretório de trabalho na pasta do script.")

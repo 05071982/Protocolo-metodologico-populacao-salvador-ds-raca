@@ -1,18 +1,212 @@
 <?xml version="1.0"?>
-<AlteryxDocument yxmdVer="2021.1"><Nodes>
-<Node ToolID="100"><GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox"><Position x="30" y="10" width="560" height="80" /></GuiSettings><Properties><Configuration><Text>GERAR A POPULAÇÃO DE UM NOVO ANO (pop_bairro_idade_raca_AAAA.csv)
-1. Edite ANO, TOTAL e FONTE na ferramenta 1.
-2. Na ferramenta 2 (Run Command), confira o caminho do Rscript.exe da sua máquina (uma vez só).
-3. Rode (Ctrl+R). O arquivo sai em .\saida\; a janela 3 mostra a população por DS e o total.</Text><Font name="Arial" size="9" style="0" /><TextColor name="Black" /><FillColor r="255" g="242" b="204" /><Shape shape="0" /><Justification Justification="4" /></Configuration><Annotation DisplayMode="0"><Name /><DefaultAnnotationText /><Left value="False" /></Annotation></Properties></Node>
-<Node ToolID="1"><GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput"><Position x="54" y="138" /></GuiSettings><Properties><Configuration><NumRows value="1" /><Fields><Field name="ANO" /><Field name="TOTAL" /><Field name="FONTE" /></Fields><Data><r><c>2027</c><c>2550000</c><c>IBGE</c></r></Data></Configuration><Annotation DisplayMode="0"><Name /><DefaultAnnotationText /><AnnotationText>EDITE AQUI: ano, total e fonte</AnnotationText><Left value="False" /></Annotation></Properties><EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextInput" /></Node>
-<Node ToolID="2"><GuiSettings Plugin="AlteryxBasePluginsGui.RunCommand.RunCommand"><Position x="222" y="138" /></GuiSettings><Properties><Configuration>
-<WriteSource><Configuration><File MaxRecords="" FileFormat="0">.\parametros.csv</File><Passwords /><FormatSpecificOptions><LineEndStyle>CRLF</LineEndStyle><Delimeter>,</Delimeter><ForceQuotes>False</ForceQuotes><HeaderRow>True</HeaderRow><CodePage>65001</CodePage><WriteBOM>False</WriteBOM></FormatSpecificOptions><MultiFile value="False" /></Configuration></WriteSource>
-<ReadResults><Configuration><Passwords /><File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">.\saida\resumo_ultimo_ano.csv</File><FormatSpecificOptions><HeaderRow>True</HeaderRow><IgnoreErrors>False</IgnoreErrors><AllowShareWrite>False</AllowShareWrite><ImportLine>1</ImportLine><FieldLen>254</FieldLen><SingleThreadRead>False</SingleThreadRead><IgnoreQuotes>DoubleQuotes</IgnoreQuotes><Delimeter>,</Delimeter><QuoteRecordBreak>False</QuoteRecordBreak><CodePage>65001</CodePage></FormatSpecificOptions></Configuration></ReadResults>
-<Command>C:\Program Files\R\R-4.4.1\bin\Rscript.exe</Command><CommandArguments>gerar_pop_ano.R</CommandArguments><WorkingDirectory>.\</WorkingDirectory>
-<RunSilent value="True" /><RunMinimized value="False" /><TimeOut value="0" />
-</Configuration><Annotation DisplayMode="0"><Name /><DefaultAnnotationText /><AnnotationText>Grava parametros.csv, roda o R e lê o resumo. Ajuste o caminho do Rscript.exe</AnnotationText><Left value="False" /></Annotation></Properties><EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRunCommand" /></Node>
-<Node ToolID="3"><GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2"><Position x="390" y="138" /></GuiSettings><Properties><Configuration><TempFile></TempFile><TempFileDataProfiling /><Layout><ViewMode>Single</ViewMode><ViewSize value="100" /><View1><DefaultTab>Profile</DefaultTab><Hints><Table /></Hints></View1><View2 /></Layout></Configuration><Annotation DisplayMode="0"><Name /><DefaultAnnotationText /><AnnotationText>População por DS e total (DS 99)</AnnotationText><Left value="False" /></Annotation></Properties><EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" /></Node>
-</Nodes><Connections>
-<Connection><Origin ToolID="1" Connection="Output" /><Destination ToolID="2" Connection="Input" /></Connection>
-<Connection><Origin ToolID="2" Connection="Output" /><Destination ToolID="3" Connection="Input" /></Connection>
-</Connections><Properties><Memory default="True" /><GlobalRecordLimit value="0" /><TempFiles default="True" /><Annotation on="True" includeToolName="False" /><ConvErrorLimit value="10" /><ConvErrorLimit_Stop value="False" /><CancelOnError value="True" /><DisableBrowse value="False" /><EnablePerformanceProfiling value="False" /><DisableAllOutput value="False" /><ShowAllMacroMessages value="False" /><ShowConnectionStatusIsOn value="True" /><ShowConnectionStatusOnlyWhenRunning value="True" /><ZoomLevel value="0" /><LayoutType>Horizontal</LayoutType><MetaInfo><NameIsFileName value="True" /><Name>gerar_pop_ano</Name><Description>Gera pop_bairro_idade_raca_AAAA.csv para um novo ano chamando gerar_pop_ano.R.</Description><RootToolName /><ToolVersion /><ToolInDb value="False" /><CategoryName /><SearchTags /><Author>SDSS/SMS Salvador</Author><Company /><Copyright /><DescriptionLink actual="" displayed="" /><Example><Description /><File /></Example></MetaInfo><Events><Enabled value="True" /></Events></Properties></AlteryxDocument>
+<AlteryxDocument yxmdVer="2026.4">
+  <Nodes>
+    <Node ToolID="100">
+      <GuiSettings Plugin="AlteryxGuiToolkit.TextBox.TextBox">
+        <Position x="54" y="54" width="560" height="80" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Text>GERAR A POPULAÇÃO DE UM NOVO ANO (pop_bairro_idade_raca_AAAA.csv)
+1. Na ferramenta 1 (EDITE AQUI), preencha ANO, TOTAL e FONTE.
+2. Clique em Executar (Ctrl+R).
+3. Confira a ferramenta 3: população por DS e total de Salvador (DS 99).
+O arquivo sai em C:\gerar_pop_ano\saida\. Se o R for atualizado, ajuste o Rscript.exe na ferramenta 2.</Text>
+          <Font name="Arial" size="9" style="0" />
+          <TextColor name="Black" />
+          <FillColor r="255" g="242" b="204" />
+          <Shape shape="0" />
+          <Justification Justification="4" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput">
+        <Position x="78" y="182" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <NumRows value="1" />
+          <Fields>
+            <Field name="ANO" />
+            <Field name="TOTAL" />
+            <Field name="FONTE" />
+          </Fields>
+          <Data>
+            <r>
+              <c>2027</c>
+              <c></c>
+              <c>IBGE</c>
+            </r>
+          </Data>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>EDITE AQUI: ano, total e fonte</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextInput" />
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.RunCommand.RunCommand">
+        <Position x="246" y="182" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OutputConfiguration>
+            <Configuration>
+              <File MaxRecords="" FileFormat="0">C:\gerar_pop_ano\parametros.csv</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <LineEndStyle>CRLF</LineEndStyle>
+                <Delimeter>,</Delimeter>
+                <ForceQuotes>False</ForceQuotes>
+                <HeaderRow>True</HeaderRow>
+                <CodePage>65001</CodePage>
+                <WriteBOM>True</WriteBOM>
+                <SuppressBlankFile>False</SuppressBlankFile>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+          </OutputConfiguration>
+          <InputConfiguration>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv</File>
+              <FormatSpecificOptions>
+                <CodePage>65001</CodePage>
+                <Delimeter>,</Delimeter>
+                <IgnoreErrors>False</IgnoreErrors>
+                <FieldLen>254</FieldLen>
+                <AllowShareWrite>False</AllowShareWrite>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <ImportLine>1</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+          </InputConfiguration>
+          <ProgramName>C:\Program Files\R\R-4.3.2\bin\Rscript.exe</ProgramName>
+          <Arguments>gerar_pop_ano.R</Arguments>
+          <WorkingDir>C:\gerar_pop_ano</WorkingDir>
+          <RunMinimized value="False" />
+          <RunSilent value="True" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Grava parametros.csv, roda gerar_pop_ano.R (R 4.3.2) e lê o resumo</AnnotationText>
+          <DefaultAnnotationText>Executar Rscript.exe</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="ANO" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+            <Field name="DS" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+            <Field name="NOME_DS" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+            <Field name="POP" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+            <Field name="FONTE" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+            <Field name="ARQUIVO" size="254" source="File: C:\gerar_pop_ano\saida\resumo_ultimo_ano.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRunCommand" />
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="414" y="182" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile></TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Perfil</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>População por DS e total (DS 99)</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Output" />
+      <Destination ToolID="3" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <RunWithE2 value="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="True" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>gerar_pop_ano</Name>
+      <Description>Gera pop_bairro_idade_raca_AAAA.csv para um novo ano chamando gerar_pop_ano.R.</Description>
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author>SDSS/SMS Salvador</Author>
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="3a1581d9-6bfa-4de1-9654-bc989c07254c" />
+      <Telemetry>
+        <PreviousWorkflowId value="23a40135-7f36-4da0-b733-aea2b6bf7703" />
+        <OriginWorkflowId value="23a40135-7f36-4da0-b733-aea2b6bf7703" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>

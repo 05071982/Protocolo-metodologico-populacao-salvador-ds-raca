@@ -1,39 +1,66 @@
-GERAR A POPULAÇÃO DE UM NOVO ANO — pop_bairro_idade_raca_AAAA.csv
-=================================================================
-Gera o arquivo do ano no MESMO formato e com a MESMA metodologia dos arquivos 2000–2026
-(versão 5.1), usando o mesmo DICIONARIO.xlsx:
-  ANO;DS;NOME_DS;COD_BAIRRO;NOME_BAIRRO;COD_PB;NOME_PB;IDADE;FXET;SEXO;RACA;FREQ
+=====================================================================
+ GERAR A POPULAÇÃO DE SALVADOR DE UM NOVO ANO
+ Arquivo gerado: pop_bairro_idade_raca_AAAA.csv
+ (mesmo formato, mesmo dicionário e mesma metodologia de 2000–2026, versão 5.1)
+=====================================================================
 
-Conferência: com o total de 2026 (2.559.945), o script reproduz o arquivo
-pop_bairro_idade_raca_2026.csv em uso byte a byte.
+INSTALAÇÃO (só na primeira vez)
+---------------------------------------------------------------------
+1. Descompacte este zip direto no disco C:. Deve ficar assim:
+      C:\gerar_pop_ano\gerar_pop_ano.yxmd   <- fluxo do Alteryx
+      C:\gerar_pop_ano\gerar_pop_ano.R      <- script que faz o cálculo
+      C:\gerar_pop_ano\coeficientes\        <- coeficientes (valem até 2040)
+      C:\gerar_pop_ano\dicionario\          <- DICIONARIO.xlsx
+      C:\gerar_pop_ano\saida\               <- onde os arquivos são gravados
+2. O computador precisa ter o R instalado. O fluxo está configurado para
+      C:\Program Files\R\R-4.3.2\bin\Rscript.exe
+   (não é preciso abrir o R nem o RStudio).
 
-Mantenha juntos: gerar_pop_ano.R, gerar_pop_ano.yxmd, coeficientes/ e saida/.
+A CADA ATUALIZAÇÃO (quando sair o total do IBGE ou da SMS)
+---------------------------------------------------------------------
+1. Abra C:\gerar_pop_ano\gerar_pop_ano.yxmd no Alteryx.
+   Se aparecer o aviso "Atualizar para o AMP Engine", pode fechar no X.
+2. Clique na ferramenta 1 ("EDITE AQUI") e preencha na tabela:
+      ANO   -> o ano (ex.: 2027)
+      TOTAL -> a população total de Salvador, só números (ex.: 2550000)
+      FONTE -> de onde veio o número (ex.: IBGE, TCU/IBGE, SMS)
+3. Clique em Executar (ou Ctrl+R). Leva poucos segundos.
+4. Confira na ferramenta 3 (Navegar):
+      - uma linha por Distrito Sanitário com a população do ano;
+      - a linha DS 99 (SALVADOR) deve ter exatamente o TOTAL digitado.
+5. Pegue o arquivo em C:\gerar_pop_ano\saida\pop_bairro_idade_raca_AAAA.csv
+   e carregue no TabNet/BI junto com os anos anteriores (use o DICIONARIO.xlsx).
+6. Salve o fluxo (Ctrl+S) se quiser guardar o último total digitado.
 
-EM R (só R base, sem pacotes)
-1. Abra gerar_pop_ano.R no RStudio.
-2. Preencha:  ANO <- 2027   TOTAL <- 2550000   FONTE <- "IBGE"
-3. Defina a pasta do script como diretório de trabalho e rode (Source).
-   Ou, no prompt de comando:  Rscript gerar_pop_ano.R 2027 2550000 IBGE
-Saída: saida/pop_bairro_idade_raca_2027.csv (e saida/resumo_ultimo_ano.csv, população por DS).
-Leva poucos segundos. Para revisar o número, rode de novo com o novo total.
+O IBGE REVISOU O NÚMERO?
+   Repita os passos 2 a 5 com o novo total. O arquivo do ano é substituído.
 
-NO ALTERYX
-1. Abra gerar_pop_ano.yxmd.
-2. Ferramenta 1 (Text Input): troque ANO, TOTAL e FONTE.
-3. Ferramenta 2 (Run Command), só na primeira vez: confira o caminho do Rscript.exe
-   (veio como C:\Program Files\R\R-4.4.1\bin\Rscript.exe; troque pela versão instalada).
-4. Rode (Ctrl+R). A janela 3 mostra a população por DS e o total (DS 99 = Salvador).
-O Alteryx grava os parâmetros e chama o mesmo script R, por isso o arquivo é idêntico.
-Por que não 100% em ferramentas do Alteryx: a última etapa (repartir cada bairro × raça × faixa
-pelas idades simples respeitando também o total de cada idade no DS) é um arredondamento
-sequencial que as ferramentas padrão não fazem sem macro iterativa; uma aproximação simples
-mudaria até 32 pessoas por idade num DS em relação à série 2000–2026.
+PROBLEMAS COMUNS
+---------------------------------------------------------------------
+- Erro na ferramenta 2 depois de atualizar o R (outra versão):
+    clique na ferramenta 2 (Executar Comando) > Comando > Navegar >
+    C:\Program Files\R\R-x.y.z\bin\Rscript.exe (a versão nova) > salve o fluxo.
+- "TOTAL vazio": preencha o TOTAL na ferramenta 1.
+- "Não há coeficientes para AAAA": os coeficientes vão até 2040; depois disso,
+    gere novos com R/08_coeficientes_alteryx.R do repositório.
+- A pasta precisa estar exatamente em C:\gerar_pop_ano. Se mudar de lugar,
+    ajuste na ferramenta 2: Fonte de gravação (parametros.csv),
+    Diretório de trabalho e Ler resultados (saida\resumo_ultimo_ano.csv).
 
-Se o Run Command não abrir configurado na sua versão do Designer, configure-o assim:
-  Command: caminho do Rscript.exe | Command Arguments: gerar_pop_ano.R |
-  Working Directory: a pasta deste fluxo | Write Source: parametros.csv (CSV) |
-  Read Results: saida\resumo_ultimo_ano.csv (CSV).
+SEM ALTERYX (opcional, pelo R)
+---------------------------------------------------------------------
+No prompt de comando:
+   "C:\Program Files\R\R-4.3.2\bin\Rscript.exe" C:\gerar_pop_ano\gerar_pop_ano.R 2027 2550000 IBGE
+Ou abra gerar_pop_ano.R no RStudio, preencha ANO, TOTAL e FONTE no topo e clique em Source
+(depois volte TOTAL para NA, para o Alteryx continuar mandando o número).
 
-COEFICIENTES (pasta coeficientes/)
-Dependem só do ano e dos Censos 2010 e 2022, não do total; valem de 2023 a 2040.
-Trazem também os dicionários de bairro, DS e Prefeitura-Bairro usados nos nomes.
+COMO O CÁLCULO É FEITO (resumo)
+---------------------------------------------------------------------
+1. Total do ano x participação de cada célula DS x sexo x faixa x raça, segundo a
+   tendência entre os Censos 2010 e 2022 (arredondamento pelo maior resto).
+2. Cada célula do DS repartida entre os bairros pela proporção do Censo 2022.
+3. Idade simples pela proporção de cada idade dentro da faixa, com arredondamento
+   que respeita o total do bairro e o total de cada idade no DS.
+Conferência: com o total de 2026 (2.559.945), o script reproduz byte a byte o arquivo
+pop_bairro_idade_raca_2026.csv em uso.
+Documentação completa: wiki do repositório Protocolo-metodologico-populacao-salvador-ds-raca.
