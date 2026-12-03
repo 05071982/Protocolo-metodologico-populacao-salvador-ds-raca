@@ -5,6 +5,8 @@ A atualização anual **não** exige reprocessar o Censo. As estruturas calibrad
 
 ## Só o arquivo do ano (forma mais simples)
 
+Passo a passo completo e pacote para baixar: [página 17](17-Gerar-a-populacao-de-um-novo-ano).
+
 A pasta `gerar_pop_ano/` gera apenas o arquivo `pop_bairro_idade_raca_AAAA.csv` do novo ano, no mesmo formato e com o mesmo dicionário dos anos anteriores.
 - **Em R:** preencha ANO e TOTAL em `gerar_pop_ano.R` e rode. Usa só R base.
 - **No Alteryx:** abra `gerar_pop_ano.yxmd`, que chama o mesmo script.

@@ -8,6 +8,9 @@ Sala de Situação em Saúde de Salvador (SDSS) · Secretaria Municipal da Saúd
 
 ---
 
+
+> **Atualizar um novo ano?** Veja [Gerar a população de um novo ano (Alteryx)](17-Gerar-a-populacao-de-um-novo-ano), onde há o pacote para baixar e o passo a passo.
+
 ## Para que serve
 
 Esta base é o **denominador populacional** do **TabNet Salvador**, do **Painel Sociodemográfico/Socioambiental** e de todos os painéis de BI da SMS que calculam taxas, coberturas e incidências. Ela responde a uma necessidade antiga: ter, em um único arquivo e com método documentado, a população de Salvador desagregada por
