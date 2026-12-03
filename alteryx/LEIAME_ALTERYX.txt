@@ -1,0 +1,35 @@
+FLUXO ALTERYX — ATUALIZAÇÃO ANUAL DA POPULAÇÃO DE SALVADOR
+==========================================================
+
+O QUE FAZ
+Recebe o ANO e o TOTAL de habitantes e gera, para esse ano, as mesmas tabelas do R
+(R/04 e R/05), com o mesmo método e os mesmos inteiros:
+  saida/populacao_bairro_ds_ano.csv         ANO | DS | COD_PB | COD_BAIRRO | FXET | SEXO | RACA | FREQ   (tabela do TabNet)
+  saida/populacao_prefeitura_bairro_ano.csv ANO | COD_PB | FXET | SEXO | RACA | FREQ
+  saida/populacao_ds_sexo_idade_ano.csv     ANO | DS | SEXO | IDADE | FXET | FREQ
+
+COMO USAR
+1. Mantenha esta pasta inteira junta (atualizar_populacao.yxmd, coeficientes/ e saida/).
+2. Abra atualizar_populacao.yxmd no Alteryx Designer.
+3. Na ferramenta 1 (Text Input, "EDITE AQUI"), troque ANO, TOTAL e FONTE.
+4. Rode (Ctrl+R). A janela de conferência (Browse) deve mostrar "OK: soma = total".
+5. Acrescente os arquivos de saida/ às bases históricas do TabNet/BI (eles trazem só o ano rodado).
+
+COMO O CÁLCULO É FEITO (igual ao R/04 e R/05)
+- coeficientes/coef_ds_celula.csv: participação de cada célula DS × sexo × faixa × raça no total do ano
+  (tendência 2010→2022). População da célula = total × participação, arredondada pelo maior resto.
+- coeficientes/coef_unidade.csv: proporção de 2022 de cada bairro dentro da célula do DS.
+  População do bairro = população da célula do DS × proporção, maior resto dentro da célula.
+- coeficientes/coef_idade.csv: proporção de cada idade simples dentro da faixa (DS × sexo).
+- coeficientes/bairros_sem_populacao.csv: Aeroporto, com FREQ = 0.
+Os coeficientes dependem só do ano e dos censos, não do total; valem de 2023 a 2040.
+Para regenerá-los (estrutura nova, outros anos): R/08_coeficientes_alteryx.R.
+
+LIMITES
+- A tabela bairro × idade simples × raça (arredondamento com duas margens) é gerada só pelo R (R/06).
+  Para o ano completo, com todos os arquivos, prefira o R/00_atualizar_ano.R.
+- O fluxo foi conferido com um simulador que executa suas ferramentas e reproduziu o R
+  em todas as células (2027, dois totais de teste). Ainda não foi aberto no Alteryx Designer:
+  na primeira execução, compare a saída com o R para o mesmo ano e total.
+- Em empates exatos de resto, uma diferença mínima na leitura de números pode trocar 1 pessoa
+  entre dois bairros da mesma célula; os totais de DS, PB, faixa, sexo e raça não mudam.

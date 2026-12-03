@@ -9,6 +9,8 @@ Todos os scripts estão em [`R/`](https://github.com/05071982/Protocolo-metodolo
 | `01b_chave_setor2010.R` | nova malha de 2010 ou novos limites (v5) | malha de setores 2010 de Salvador, `DISTRITO_SANITARIO.shp`, `delimitacao_de_bairros_oficial.shp` | `chave_setor2010_bairro_ds.csv` (todas as interseções com fração de área) |
 | `02_aquarius.R` | criação de bairro desmembrado com polígono oficial | setores + `delimitacao_de_bairros_oficial.shp` | `setores_pituba_aquarius.csv` |
 | `01c_chave_bairro_prefeitura_bairro.R` | nova configuração de Prefeituras-Bairro | `delimitacao_de_bairros_oficial.shp`, `Prefeituras_Bairro.shp` | `chave_bairro_prefeitura_bairro.csv` (fração da área de cada bairro em cada PB) |
+| `00_atualizar_ano.R` | **atualização anual em um passo** | ANO, TOTAL e FONTE digitados no script | grava o total e roda 04→07; resumo por DS e PB |
+| `08_coeficientes_alteryx.R` | coeficientes do fluxo Alteryx | `dados/estrutura`, dicionários | `alteryx/coeficientes/*.csv` (2023–2040) |
 | `02b_boa_vista_lobato_cnefe.R` | bairro criado por lista de logradouros, sem polígono (v5.1) | CNEFE 2022 de Salvador, malha 2010, bairros e DS | `cnefe_lobato_logradouros.csv` (endereços por setor 2022, setor 2010, DS e logradouro); a seleção das ruas da lei e as frações por setor estão em `dados/entrada/boa_vista_lobato_fracao_setores.csv` |
 | `03_estrutura_base.R` | mudança na estrutura censitária | `pop_*.csv` 2022 + `dados/entrada/` | estruturas-semente 2010 e 2022 (v3) |
 | *estruturas e calibração (v5)* | mudança na estrutura censitária | setores 2010 e 2022 + margens IBGE em `dados/entrada/` | `dados/estrutura/estrutura_{2000,2010,2022}_unidade.csv`, idade simples (referência: `python/v5_*.py`) |

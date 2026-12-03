@@ -55,9 +55,17 @@ if (requireNamespace("openxlsx", quietly = TRUE)) {
 }
 arq <- file.path(raiz, "resultados", "populacao_bairro_idade_raca_por_ano.zip")
 unlink(arq)
+ok <- FALSE
 if (requireNamespace("zip", quietly = TRUE)) {
-  zip::zipr(arq, list.files(tmp, full.names = TRUE))
+  zip::zipr(arq, list.files(tmp, full.names = TRUE)); ok <- TRUE
 } else {
-  old <- setwd(tmp); utils::zip(arq, list.files(tmp)); setwd(old)   # no Windows requer Rtools; prefira install.packages("zip")
+  zc <- Sys.getenv("R_ZIPCMD", "zip")
+  if (nzchar(Sys.which(zc))) { old <- setwd(tmp); utils::zip(arq, list.files(tmp), zip = zc); setwd(old); ok <- TRUE }
+}
+if (!ok) {   # sem pacote zip nem programa zip (comum no Windows sem Rtools): deixa os arquivos numa pasta
+  pasta <- sub("\\.zip$", "", arq); unlink(pasta, recursive = TRUE); dir.create(pasta)
+  file.copy(list.files(tmp, full.names = TRUE), pasta)
+  arq <- pasta
+  message("Pacote 'zip' não instalado: arquivos gravados na pasta ", pasta, " (para zipar: install.packages(\"zip\")).")
 }
 cat("Arquivo gerado:", arq, "\n")

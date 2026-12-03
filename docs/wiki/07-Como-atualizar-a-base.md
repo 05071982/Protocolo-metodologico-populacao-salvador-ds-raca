@@ -2,6 +2,29 @@
 
 A atualização anual **não** exige reprocessar o Censo. As estruturas calibradas de 2000, 2010 e 2022 (por bairro × DS) já estão prontas em `dados/estrutura/`. **Basta informar o novo total.**
 
+
+## Atualização em um passo (a partir de 2027)
+
+Quando o IBGE divulgar a estimativa (ou a SMS fizer a sua), basta lançar o número.
+
+### Em R
+1. Abra `R/00_atualizar_ano.R` e preencha `ANO`, `TOTAL` e `FONTE`.
+2. Com o diretório de trabalho na pasta do repositório, rode `source("R/00_atualizar_ano.R")`.
+
+O script grava o total em `dados/entrada/totais_municipais.csv`, guardando uma cópia de segurança. Se o ano já existir, o valor é substituído; por isso dá para rodar de novo quando o IBGE revisar o número. Depois roda os scripts 04 a 07 e mostra a população do ano por DS e por Prefeitura-Bairro, com a variação em relação ao ano anterior.
+
+Saem todos os arquivos: tabela do TabNet, DS × idade, bairro × idade × raça, série por PB e zip por ano. Os anos anteriores não mudam; isso foi conferido célula a célula com um total de teste para 2027.
+
+### No Alteryx
+Abra `alteryx/atualizar_populacao.yxmd`, troque ANO, TOTAL e FONTE na ferramenta 1 e rode.
+
+O fluxo usa os coeficientes de `alteryx/coeficientes/`, que valem de 2023 a 2040 e são gerados por `R/08_coeficientes_alteryx.R`. Ele produz, só para o ano rodado:
+- a tabela do TabNet;
+- a série por PB;
+- DS × idade simples.
+
+Com o mesmo total, o resultado é igual ao do R. A tabela bairro × idade × raça sai só pelo R. Instruções em `alteryx/LEIAME_ALTERYX.txt`.
+
 ## 7.1 Passo a passo
 
 **1. Baixe (ou atualize) o repositório**
