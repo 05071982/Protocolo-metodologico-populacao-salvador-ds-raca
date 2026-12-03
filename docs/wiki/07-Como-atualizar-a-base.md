@@ -3,6 +3,14 @@
 A atualização anual **não** exige reprocessar o Censo. As estruturas calibradas de 2000, 2010 e 2022 (por bairro × DS) já estão prontas em `dados/estrutura/`. **Basta informar o novo total.**
 
 
+## Só o arquivo do ano (forma mais simples)
+
+A pasta `gerar_pop_ano/` gera apenas o arquivo `pop_bairro_idade_raca_AAAA.csv` do novo ano, no mesmo formato e com o mesmo dicionário dos anos anteriores.
+- **Em R:** preencha ANO e TOTAL em `gerar_pop_ano.R` e rode. Usa só R base.
+- **No Alteryx:** abra `gerar_pop_ano.yxmd`, que chama o mesmo script.
+
+Com o total de 2026, o resultado é idêntico, byte a byte, ao arquivo de 2026 em uso.
+
 ## Atualização em um passo (a partir de 2027)
 
 Quando o IBGE divulgar a estimativa (ou a SMS fizer a sua), basta lançar o número.

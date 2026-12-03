@@ -1,0 +1,39 @@
+GERAR A POPULAÇÃO DE UM NOVO ANO — pop_bairro_idade_raca_AAAA.csv
+=================================================================
+Gera o arquivo do ano no MESMO formato e com a MESMA metodologia dos arquivos 2000–2026
+(versão 5.1), usando o mesmo DICIONARIO.xlsx:
+  ANO;DS;NOME_DS;COD_BAIRRO;NOME_BAIRRO;COD_PB;NOME_PB;IDADE;FXET;SEXO;RACA;FREQ
+
+Conferência: com o total de 2026 (2.559.945), o script reproduz o arquivo
+pop_bairro_idade_raca_2026.csv em uso byte a byte.
+
+Mantenha juntos: gerar_pop_ano.R, gerar_pop_ano.yxmd, coeficientes/ e saida/.
+
+EM R (só R base, sem pacotes)
+1. Abra gerar_pop_ano.R no RStudio.
+2. Preencha:  ANO <- 2027   TOTAL <- 2550000   FONTE <- "IBGE"
+3. Defina a pasta do script como diretório de trabalho e rode (Source).
+   Ou, no prompt de comando:  Rscript gerar_pop_ano.R 2027 2550000 IBGE
+Saída: saida/pop_bairro_idade_raca_2027.csv (e saida/resumo_ultimo_ano.csv, população por DS).
+Leva poucos segundos. Para revisar o número, rode de novo com o novo total.
+
+NO ALTERYX
+1. Abra gerar_pop_ano.yxmd.
+2. Ferramenta 1 (Text Input): troque ANO, TOTAL e FONTE.
+3. Ferramenta 2 (Run Command), só na primeira vez: confira o caminho do Rscript.exe
+   (veio como C:\Program Files\R\R-4.4.1\bin\Rscript.exe; troque pela versão instalada).
+4. Rode (Ctrl+R). A janela 3 mostra a população por DS e o total (DS 99 = Salvador).
+O Alteryx grava os parâmetros e chama o mesmo script R, por isso o arquivo é idêntico.
+Por que não 100% em ferramentas do Alteryx: a última etapa (repartir cada bairro × raça × faixa
+pelas idades simples respeitando também o total de cada idade no DS) é um arredondamento
+sequencial que as ferramentas padrão não fazem sem macro iterativa; uma aproximação simples
+mudaria até 32 pessoas por idade num DS em relação à série 2000–2026.
+
+Se o Run Command não abrir configurado na sua versão do Designer, configure-o assim:
+  Command: caminho do Rscript.exe | Command Arguments: gerar_pop_ano.R |
+  Working Directory: a pasta deste fluxo | Write Source: parametros.csv (CSV) |
+  Read Results: saida\resumo_ultimo_ano.csv (CSV).
+
+COEFICIENTES (pasta coeficientes/)
+Dependem só do ano e dos Censos 2010 e 2022, não do total; valem de 2023 a 2040.
+Trazem também os dicionários de bairro, DS e Prefeitura-Bairro usados nos nomes.
